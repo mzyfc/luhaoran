@@ -63,15 +63,6 @@
             border-left: 1px solid #b89a60;
             padding-left: 12px;
         }
-        .badge {
-            background: #c9aa5f;
-            padding: 6px 14px;
-            border-radius: 40px;
-            color: #2d2418;
-            font-weight: bold;
-            font-size: 0.85rem;
-            box-shadow: inset 0 -1px 0 #8b6942, 0 2px 6px rgba(0,0,0,0.2);
-        }
         .ai-badge {
             background: #4a7c59;
             color: white;
@@ -424,10 +415,9 @@
 <div class="digital-human-container">
     <div class="header">
         <div class="title-area">
-            <div class="title-main">🧠 灵犀：AI国风数字人</div>
-            <div class="title-sub">基于大语言模型的动态讲解员 <span class="ai-badge">智能</span></div>
+            <div class="title-main"> 灵犀：AI点墨，唤醒东方之美 —— 数字人讲解员的动态国风叙事</div>
+            <div class="title-sub">基于大语言模型的动态讲解员 <span class="ai-badge">GPT-4级智能</span></div>
         </div>
-        <div class="badge">🏮 计算机设计大赛 | AI驱动+多模态交互</div>
     </div>
 
     <div class="main-layout">
@@ -439,8 +429,8 @@
                 </div>
             </div>
             <div class="identity-card">
-                <div class="identity-name">🤖 云水谣AI</div>
-                <div class="identity-role">🧠 ds智能驱动 · 动态讲解员</div>
+                <div class="identity-name"> 云水谣AI</div>
+                <div class="identity-role"> GPT-4驱动 · 动态讲解员</div>
             </div>
             <div class="speaking-indicator" id="speakingStatus">
                 <span>🎋 静候清谈</span>
@@ -452,27 +442,26 @@
         <div class="chat-area">
             <div class="chat-messages" id="chatMessages">
                 <div class="message bot">
-                    <div class="bubble">🧠 小女云水谣，现已融合AI大模型心智。无论是探讨《清明上河图》的市井细节，还是即兴创作诗词歌赋，亦或解答历史疑难，我皆可应对。我的动作也会随对话智能变化，试试问我任何问题吧~</div>
+                    <div class="bubble"> 小女云水谣，现已融合AI大模型心智。无论是探讨《清明上河图》的市井细节，还是即兴创作诗词歌赋，亦或解答历史疑难，我皆可应对。我的动作也会随对话智能变化，试试问我任何问题吧~</div>
                 </div>
             </div>
             <div class="input-panel">
                 <div class="input-group">
                     <input type="text" id="userInput" placeholder="✍️ 例如：用七言绝句形容青花瓷 / 比较唐宋绘画风格差异 / 敦煌壁画的艺术特点" autocomplete="off">
                     <button id="sendBtn">🖥️ 发送</button>
-                    <button id="voiceBtn" class="voice-btn">🎙️ 语音输入</button>
-                </div>
+                    <button id="voiceBtn" class="voice-btn">🎙️ 语音输入</button>                </div>
                 <div class="auto-gen-area">
-                    <button class="gen-btn" id="genPoemBtn">🧠 AI即兴诗词</button>
+                    <button class="gen-btn" id="genPoemBtn"> AI即兴诗词</button>
                     <button class="gen-btn" id="genStoryBtn">📖 AI文物趣闻</button>
                     <button class="gen-btn" id="waveBtn">👋 智能挥手</button>
                     <button class="gen-btn" id="clearChatBtn">🧹 清屏</button>
                 </div>
-                <div style="font-size: 0.7rem; margin-top: 12px; text-align: center; color:#b29262;">🧠 ds智能对话 | 深度理解+创意生成 | 动作与语义智能绑定</div>
+                <div style="font-size: 0.7rem; margin-top: 12px; text-align: center; color:#b29262;"> GPT-4级智能对话 | 深度理解+创意生成 | 动作与语义智能绑定</div>
             </div>
         </div>
     </div>
     <div class="footer-note">
-        🧠 基于DeepSeek-V3大语言模型驱动 | 百亿参数 | 上下文理解 | 多轮对话记忆
+         基于DeepSeek-V3大语言模型驱动 | 百亿参数 | 上下文理解 | 多轮对话记忆
     </div>
 </div>
 
@@ -481,11 +470,13 @@
 const DEEPSEEK_API_KEY = "sk-7121aaf2c9d44a81b29d139fa558f20f";
  const AIGC_CONFIG = {
 
+// 如果您用的是 OpenAI 官方
+
 apiKey: "sk-7121aaf2c9d44a81b29d139fa558f20f",
 
 apiUrl: "https://api.deepseek.com/chat/completions", // ✅ 注意这个地址
 
-model: "deepseek-chat",
+model: "deepseek-chat", // 或 "gpt-4"
 };
     // AI系统提示词 - 定义了数字人的角色和动作系统
     const SYSTEM_PROMPT = `你是一位名为"云水谣"的国风数字人讲解员，具有以下特性：
@@ -632,7 +623,7 @@ model: "deepseek-chat",
         speakingStatus.innerHTML = `<span>🧠 AI思考中</span><div class="dot-wave"><span></span><span></span><span></span></div>`;
         performThinking();
     }
-    
+
     function removeTyping() {
         const typingEl = document.getElementById('typingMsg');
         if(typingEl) typingEl.remove();
@@ -647,7 +638,7 @@ model: "deepseek-chat",
                 { role: "system", content: SYSTEM_PROMPT },
                 { role: "user", content: userMessage }
             ];
-            
+
             // 调用DeepSeek API
             const response = await fetch(AIGC_CONFIG.apiUrl, {
                 method: "POST",
@@ -663,23 +654,23 @@ model: "deepseek-chat",
                     stream: false
                 })
             });
-            
+
             if (!response.ok) {
                 throw new Error(`API请求失败: ${response.status} ${response.statusText}`);
             }
-            
+
             const data = await response.json();
             let reply = data.choices[0]?.message?.content || "思考中，请稍候...";
-            
+
             // 解析动作指令
             const actionMatch = reply.match(/\[动作:(\w+)\]/);
             let action = null;
-            
+
             if (actionMatch) {
                 action = actionMatch[1];
                 reply = reply.replace(/\[动作:\w+\]/, '').trim();
             }
-            
+
             // 执行动作
             if (action) {
                 switch(action.toLowerCase()) {
@@ -694,21 +685,21 @@ model: "deepseek-chat",
                 // 智能判断动作
                 autoDetectAction(userMessage, reply);
             }
-            
+
             return reply;
-            
+
         } catch (error) {
             console.error("AI请求错误:", error);
             // 回退到智能回复
             return getFallbackReply(userMessage);
         }
     }
-    
+
     // 智能动作检测
     function autoDetectAction(userMessage, reply) {
         const userMsg = userMessage.toLowerCase();
         const botReply = reply.toLowerCase();
-        
+
         if (userMsg.includes('你好') || userMsg.includes('您好') || userMsg.includes('hi') || userMsg.includes('hello')) {
             performWave();
         } else if (userMsg.includes('谢谢') || userMsg.includes('感谢') || userMsg.includes('有劳')) {
@@ -724,14 +715,14 @@ model: "deepseek-chat",
             performThinking();
         }
     }
-    
+
     // 备用回复系统（API失败时使用）
     async function getFallbackReply(userMessage) {
         return new Promise((resolve) => {
             setTimeout(() => {
                 const msg = userMessage.toLowerCase();
                 let reply = "";
-                
+
                 if (msg.includes('清明上河图')) {
                     reply = "《清明上河图》乃北宋张择端所绘风俗画长卷，宽24.8厘米，长528.7厘米，生动描绘汴京清明时节的繁荣景象。画中人物逾八百，牲畜六十余，船只车轿各具其态，为研究宋代社会生活之珍贵史料。[动作:jump]";
                     performHappyJump();
@@ -764,7 +755,7 @@ model: "deepseek-chat",
                     else if (reply.includes('[动作:jump]')) performHappyJump();
                     reply = reply.replace(/\[动作:\w+\]/, '');
                 }
-                
+
                 resolve(reply);
             }, 300);
         });
@@ -774,13 +765,13 @@ model: "deepseek-chat",
     function speakText(text) {
         if (!window.speechSynthesis) return;
         window.speechSynthesis.cancel();
-        
+
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'zh-CN';
         utterance.rate = 0.82;
         utterance.pitch = 1.35;
         utterance.volume = 1.0;
-        
+
         utterance.onstart = () => {
             speakingStatus.innerHTML = `<span>🗣️ AI讲解中</span><div class="dot-wave"><span></span><span></span><span></span></div>`;
         };
@@ -789,7 +780,7 @@ model: "deepseek-chat",
         };
         window.speechSynthesis.speak(utterance);
     }
-    
+
     let recognition = null;
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -797,7 +788,7 @@ model: "deepseek-chat",
         recognition.lang = 'zh-CN';
         recognition.interimResults = false;
     }
-    
+
     function startVoiceInput() {
         if (!recognition) {
             addMessage('bot', "当前浏览器不支持语音识别，请使用文字输入。");
@@ -821,13 +812,13 @@ model: "deepseek-chat",
             addMessage('bot', "✍️ 小女愿闻其详，请阁下输入内容~");
             return;
         }
-        
+
         addMessage('user', text);
         userInput.value = '';
         showTyping();
-        
+
         const botReply = await getAIResponse(text);
-        
+
         removeTyping();
         addMessage('bot', botReply);
         speakText(botReply);
@@ -837,7 +828,7 @@ model: "deepseek-chat",
     async function autoGenPoemWithMotion() {
         addMessage('user', '🧠 请以AI智能创作一首关于文物的七言绝句');
         showTyping();
-        
+
         setTimeout(async () => {
             removeTyping();
             const poemPrompt = "请以'数字文物'为主题创作一首七言绝句，要求体现传统文化与数字技术的融合，格式工整，意境优美，并在末尾添加合适的动作指令。";
@@ -846,11 +837,11 @@ model: "deepseek-chat",
             speakText(poemReply.replace(/\[动作:\w+\]/, ''));
         }, 800);
     }
-    
+
     async function autoGenStoryWithMotion() {
         addMessage('user', '📖 请用AI生成一段关于文物发现的趣味故事');
         showTyping();
-        
+
         setTimeout(async () => {
             removeTyping();
             const storyPrompt = "请讲述一个关于'青铜器考古发现'的趣味小故事，要求有情节、有知识性、生动有趣，适合向大众讲解，并在末尾添加合适的动作指令。";
@@ -859,7 +850,7 @@ model: "deepseek-chat",
             speakText(storyReply.replace(/\[动作:\w+\]/, ''));
         }, 800);
     }
-    
+
     function clearChat() {
         chatContainer.innerHTML = '';
         addMessage('bot', '🧹 对话已清空，但AI记忆犹新。云水谣依旧在此，身姿翩然，智能如故。');
@@ -869,24 +860,24 @@ model: "deepseek-chat",
 
     // ==================== 事件监听 ====================
     sendBtn.addEventListener('click', () => handleUserMessage(userInput.value));
-    userInput.addEventListener('keypress', (e) => { 
-        if (e.key === 'Enter') handleUserMessage(userInput.value); 
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleUserMessage(userInput.value);
     });
     voiceBtn.addEventListener('click', startVoiceInput);
     genPoemBtn.addEventListener('click', autoGenPoemWithMotion);
     genStoryBtn.addEventListener('click', autoGenStoryWithMotion);
     clearChatBtn.addEventListener('click', clearChat);
-    waveBtn.addEventListener('click', () => { 
-        performWave(); 
-        addMessage('bot', '👋 AI驱动下的智能挥手，愿君感受到数字与传统的交融之美。'); 
-        speakText('AI驱动下的智能挥手，愿君感受到数字与传统的交融之美。'); 
+    waveBtn.addEventListener('click', () => {
+        performWave();
+        addMessage('bot', '👋 AI驱动下的智能挥手，愿君感受到数字与传统的交融之美。');
+        speakText('AI驱动下的智能挥手，愿君感受到数字与传统的交融之美。');
     });
 
     // 页面加载完成后的自动欢迎
-    setTimeout(() => { 
-        performWave(); 
+    setTimeout(() => {
+        performWave();
     }, 800);
-    
+
     // 添加AI状态检查
     window.addEventListener('load', () => {
         if (!DEEPSEEK_API_KEY || DEEPSEEK_API_KEY === "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx") {
